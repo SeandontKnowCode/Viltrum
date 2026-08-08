@@ -1209,6 +1209,137 @@ html[data-theme="light"] .icon-moon { display: block; }
 }
 
 /* ============================================================
+   AGE GATE (18+)
+   ------------------------------------------------------------
+   Fullscreen overlay shown on load. The user must tick the
+   checkbox before the Continue button becomes active.
+   ============================================================ */
+.age-gate {
+    position: fixed;
+    inset: 0;
+    z-index: 300;
+    display: grid;
+    place-items: center;
+    padding: 24px;
+    background: rgba(2, 8, 5, 0.82);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+}
+
+.age-gate[hidden] {
+    display: none;
+}
+
+.age-gate-backdrop {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 50% 30%, rgba(52, 211, 153, 0.08) 0%, transparent 60%);
+}
+
+.age-gate-card {
+    position: relative;
+    z-index: 2;
+    max-width: 520px;
+    width: 100%;
+    padding: 40px;
+    border-radius: 18px;
+    background:
+        repeating-linear-gradient(115deg, transparent 0 8px, rgba(52, 211, 153, 0.03) 8px 9px),
+        linear-gradient(160deg, var(--bg-elevated) 0%, var(--bg-soft) 100%);
+    border: 1px solid var(--accent-border);
+    clip-path: polygon(0 0, calc(100% - 20px) 0, 100% 20px, 100% 100%, 20px 100%, 0 calc(100% - 20px));
+    box-shadow: var(--shadow);
+    text-align: center;
+    animation: ageGatePop 0.35s ease both;
+}
+
+@keyframes ageGatePop {
+    from {
+        opacity: 0;
+        transform: translateY(20px) scale(0.96);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.age-gate-icon {
+    font-size: 2.6rem;
+    margin-bottom: 12px;
+}
+
+.age-gate-title {
+    font-family: var(--font-display);
+    font-size: clamp(1.6rem, 4vw, 2.1rem);
+    letter-spacing: 0.02em;
+    color: var(--amber);
+    margin-bottom: 16px;
+}
+
+.age-gate-text {
+    font-size: 0.92rem;
+    color: var(--text-muted);
+    line-height: 1.7;
+    margin-bottom: 14px;
+}
+
+.age-gate-text strong {
+    color: var(--text);
+}
+
+.age-gate-check {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    text-align: left;
+    font-size: 0.88rem;
+    color: var(--text);
+    line-height: 1.5;
+    padding: 16px;
+    margin: 18px 0 22px;
+    border-radius: 12px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    cursor: pointer;
+    transition: border-color 0.25s ease, background 0.25s ease;
+}
+
+.age-gate-check:hover {
+    border-color: var(--accent-border);
+    background: var(--accent-dim);
+}
+
+.age-gate-check input[type="checkbox"] {
+    flex-shrink: 0;
+    width: 18px;
+    height: 18px;
+    margin-top: 2px;
+    accent-color: var(--accent);
+    cursor: pointer;
+}
+
+.age-gate-continue {
+    width: 100%;
+    padding: 14px 20px;
+    font-size: 0.95rem;
+    border-radius: 14px;
+    opacity: 0.5;
+    cursor: not-allowed;
+    transition: opacity 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.age-gate-continue:not(:disabled) {
+    opacity: 1;
+    cursor: pointer;
+}
+
+.age-gate-continue:not(:disabled):hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 30px rgba(52, 211, 153, 0.42);
+}
+
+/* ============================================================
    FOOTER
    ============================================================ */
 footer {
