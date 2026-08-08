@@ -13,6 +13,34 @@
 </head>
 <body>
 
+    <!-- ======================= AGE GATE (18+) ======================= -->
+    <div class="age-gate" id="ageGate" role="dialog" aria-modal="true" aria-labelledby="ageGateTitle">
+        <div class="age-gate-backdrop" aria-hidden="true"></div>
+        <div class="age-gate-card">
+            <div class="age-gate-icon" aria-hidden="true">⚠️</div>
+            <h2 class="age-gate-title" id="ageGateTitle">18+ WARNING</h2>
+            <p class="age-gate-text">
+                This website is intended for adults <strong>18 years old and above</strong>.
+                The content may contain explicit language, mature themes, and/or images that
+                may not be suitable for everyone.
+            </p>
+            <p class="age-gate-text">
+                By continuing, you acknowledge that you are viewing this content at your own
+                discretion. <strong>The website owner is not responsible for anything you see,
+                read, or experience on this website.</strong>
+            </p>
+
+            <label class="age-gate-check">
+                <input type="checkbox" id="ageGateCheck" />
+                <span>I am <strong>18 years old or above</strong> and I agree to the warning above.</span>
+            </label>
+
+<button type="button" class="btn btn-primary age-gate-continue locked" id="ageGateContinue">
+                Continue
+            </button>
+        </div>
+    </div>
+
     <!-- ======================= HEADER ======================= -->
     <header class="navbar" id="navbar">
         <div class="nav-inner">
