@@ -915,9 +915,47 @@ function initAdmin() {
         });
     }
 
+/* ---------- Age gate (18+) ---------- */
+    function initAgeGate() {
+        const gate = $("ageGate");
+        const check = $("ageGateCheck");
+        const continueBtn = $("ageGateContinue");
+        if (!gate || !check || !continueBtn) return;
+
+        // Always show the gate on every page load.
+        gate.hidden = false;
+
+        // Lock body scroll while the gate is visible.
+        document.body.style.overflow = "hidden";
+
+        // Keep the Continue button enabled/disabled in sync with the checkbox.
+        const updateButton = () => {
+            continueBtn.disabled = !check.checked;
+        };
+        updateButton();
+
+        // Listen to both change (fires on toggle) and click (fires immediately)
+        // so the button reliably unlocks the moment the checkbox is ticked.
+        check.addEventListener("change", updateButton);
+        check.addEventListener("click", updateButton);
+
+        continueBtn.addEventListener("click", () => {
+            if (!check.checked) return;
+            // Remove the gate and restore scroll.
+            gate.hidden = true;
+            document.body.style.overflow = "";
+        });
+
+        // Prevent dismissing the gate with Escape while it's open.
+        document.addEventListener("keydown", (e) => {
+            if (e.key === "Escape" && !gate.hidden) e.preventDefault();
+        });
+    }
+
     /* ---------- Boot ---------- */
     function init() {
         clearOldStories();
+        initAgeGate();
         initTheme();
         initMobileNav();
         initHeaderShadow();
